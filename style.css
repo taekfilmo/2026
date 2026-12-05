@@ -1,0 +1,43 @@
+/* 숫자에 쓸 폰트: 파일명은 본인 폰트에 맞게 */
+@font-face { font-family: "Num"; src: url("fonts/font1.ttf"); }
+@font-face { font-family: "Ui";  src: url("fonts/font2.ttf"); }
+
+body { margin: 0; background: #f4f4f4; font-family: "Ui", sans-serif; text-align: center; }
+.guide { font-size: 14px; color: #666; margin: 16px; }
+
+#board {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+#board .bg { width: 100%; display: block; }
+
+.cnt, .cnt-static {
+  position: absolute;
+  font-family: "Num", sans-serif;
+  color: #43639f;
+  text-align: right;
+  line-height: 1;
+  background: transparent;
+  border: 0; outline: 0; padding: 0; margin: 0;
+}
+.cnt-static { display: flex; align-items: center; justify-content: flex-end; }
+.cnt::placeholder { color: rgba(67, 99, 159, 0.25); }
+.cnt::-webkit-outer-spin-button, .cnt::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cnt { -moz-appearance: textfield; }
+
+.etc { position: absolute; cursor: pointer; }
+.etc.on::after {
+  content: "";
+  position: absolute;
+  left: 30%; top: 0%;
+  width: 28%; height: 60%;
+  border: solid #e56b9a;
+  border-width: 0 0.6cqw 0.6cqw 0;
+  transform: rotate(45deg);
+}
+
+.btns { margin: 16px; }
+.btns button { padding: 12px 22px; margin: 0 6px; font-size: 16px; border: 0; border-radius: 10px; background: #bccbe8; cursor: pointer; }
