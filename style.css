@@ -2,7 +2,7 @@
 @font-face { font-family: "Num"; src: url("fonts/font1.ttf"); }
 @font-face { font-family: "Ui";  src: url("fonts/font2.ttf"); }
 
-body { margin: 0; background: #f4f4f4; font-family: "Ui", sans-serif; text-align: center; }
+body { margin: 0; background: #edf3e7; font-family: "Ui", sans-serif; text-align: center; }
 .guide { font-size: 14px; color: #666; margin: 16px; }
 
 #board {
@@ -40,4 +40,20 @@ body { margin: 0; background: #f4f4f4; font-family: "Ui", sans-serif; text-align
 }
 
 .btns { margin: 16px; }
-.btns button { padding: 12px 22px; margin: 0 6px; font-size: 16px; border: 0; border-radius: 10px; background: #bccbe8; cursor: pointer; }
+.btns button {
+  padding: 12px 26px;
+  margin: 0 6px;
+  font-size: 16px;
+  font-family: "Ui", sans-serif;   /* 디자인용 폰트 */
+  color: #43639f;
+  background: #dfe8f7;
+  border: 3px solid #43639f;
+  border-radius: 999px;            /* 동글동글한 알약 모양 */
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btns button:hover { background: #bccbe8; transform: translateY(-2px); }
+
+/* 저장 버튼만 핑크로 강조 */
+#saveBtn { background: #f9c9da; color: #c2547f; border-color: #e56b9a; }
+#saveBtn:hover { background: #f5b3cb; }
