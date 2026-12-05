@@ -60,5 +60,5 @@ body { margin: 0; background: #edf3e7; font-family: "Ui", sans-serif; text-align
 
 /* 모바일에서 입력 숫자가 아래로 내려와 보일 때 */
 @media (max-width: 600px) {
-  .cnt { margin-top: -1.2cqw; }
+  .cnt, .cnt-static { margin-top: -1.2cqw; }
 }
