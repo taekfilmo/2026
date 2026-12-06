@@ -1,5 +1,7 @@
 const W = 1440, H = 2300;   // design.png 크기 (새 디자인도 동일)
 const board = document.getElementById("board");
+const SAVE_OFFSET_MOBILE = 0.015; // 모바일 저장 이미지에서 숫자를 올리는 정도
+const SAVE_OFFSET_PC = 0;         // PC 저장 이미지 (필요하면 조절)
 
 /* ---------- 좌표 설정 (design.png 픽셀 기준) ---------- */
 // 작품 숫자 입력칸: x = "/" 시작 x좌표, y = 숫자 줄 가운데 y좌표
@@ -90,14 +92,18 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
       scale: W / board.offsetWidth,
       useCORS: true,
       onclone: (doc) => {
-        doc.querySelectorAll(".cnt").forEach(inp => {
-          const d = doc.createElement("div");
-          d.className = "cnt-static";
-          d.style.cssText = inp.style.cssText;
-          d.textContent = inp.value;
-          inp.replaceWith(d);
-        });
-      }
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  const up = (isMobile ? SAVE_OFFSET_MOBILE : SAVE_OFFSET_PC) * board.offsetWidth;
+
+  doc.querySelectorAll(".cnt").forEach(inp => {
+    const d = doc.createElement("div");
+    d.className = "cnt-static";
+    d.style.cssText = inp.style.cssText;
+    d.style.marginTop = (-up) + "px";   // 숫자를 위로 올림
+    d.textContent = inp.value;
+    inp.replaceWith(d);
+  });
+}
     });
     canvas.toBlob(blob => {
       const url = URL.createObjectURL(blob);
